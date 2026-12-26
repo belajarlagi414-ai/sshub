@@ -1,0 +1,47 @@
+{
+  "id": "/kelola",
+  "name": "Kelola SSHub",
+  "short_name": "Kelola SSHub",
+  "description": "Panel tim: penjualan, tagihan, stok, dan keuangan toko.",
+  "start_url": "/kelola",
+  "scope": "/",
+  "theme_color": "#E9F7EC",
+  "shortcuts": [
+    {
+      "name": "Catat penjualan",
+      "url": "/kelola#/penjualan?baru=1"
+    },
+    {
+      "name": "Tagihan",
+      "url": "/kelola#/tagihan"
+    },
+    {
+      "name": "Katalog",
+      "url": "/kelola#/produk"
+    }
+  ],
+  "lang": "id",
+  "dir": "ltr",
+  "display": "standalone",
+  "background_color": "#EFFDF1",
+  "icons": [
+    {
+      "src": "/gambar/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gambar/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/gambar/ikon-penuh-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

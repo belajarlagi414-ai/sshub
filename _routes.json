@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/api/*", "/media/*", "/produk/*", "/promo/*", "/tagihan/*", "/kwitansi/*"], "exclude": [] }
