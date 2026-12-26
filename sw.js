@@ -1,6 +1,6 @@
 /* SSHub — sw.js: membuat aplikasi terbuka cepat dan bisa dipasang di HP.
    Data toko dan Apps Script TIDAK pernah disimpan di sini. Naikkan VERSI setiap kali berkas tampilan berubah. */
-const VERSI = '2.0.0', INTI = 'sshub-inti-' + VERSI, MEDIA = 'sshub-media-1', HURUF = 'sshub-huruf-1', q = '?v=' + VERSI;
+const VERSI = '2.0.1', INTI = 'sshub-inti-' + VERSI, MEDIA = 'sshub-media-1', HURUF = 'sshub-huruf-1', q = '?v=' + VERSI;
 const BERKAS = ['/', '/kelola', '/css/gaya.css' + q, ...['inti', 'blok', 'publik', 'toko', 'pwa', 'ekspor', 'kelola', 'hal-produk', 'hal-ai', 'hal-jual', 'hal-tagihan', 'hal-pelanggan', 'hal-promo', 'hal-uang', 'hal-tim', 'hal-atur'].map((n) => '/js/' + n + '.js' + q), '/js/config.js', '/js/qr.js', '/gambar/hero.jpg', '/gambar/ikon.svg', '/gambar/ikon-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(INTI).then((c) => Promise.all(BERKAS.map((b) => fetch(new Request(b, { cache: 'reload' })).then((r) => r.ok && !r.redirected && c.put(b, r)).catch(() => 0)))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n.startsWith('sshub-') && ![INTI, MEDIA, HURUF].includes(n)).map((n) => caches.delete(n)))).then(() => self.clients.claim())));

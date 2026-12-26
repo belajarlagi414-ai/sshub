@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "regions": ["sin1"],
+  "functions": { "api/katalog.mjs": { "includeFiles": "{index.html,js/config.js}", "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/media/:kunci", "destination": "/api/katalog?jenis=media&kunci=:kunci" },
+    { "source": "/produk/:kunci", "destination": "/api/katalog?jenis=produk&kunci=:kunci" },
+    { "source": "/promo/:kunci", "destination": "/api/katalog?jenis=promo&kunci=:kunci" },
+    { "source": "/tagihan/:kunci", "destination": "/api/katalog?jenis=pembeli" },
+    { "source": "/kwitansi/:kunci", "destination": "/api/katalog?jenis=pembeli" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/js/config.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/kelola", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "X-Frame-Options", "value": "DENY" }] }
+  ]
+}

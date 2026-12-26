@@ -22,7 +22,7 @@
   function hargaTeks(p) { if (!adaHarga()) return 'Tanya harga'; var h = p.varian.map(function (v) { return v.harga; }), a = Math.min.apply(null, h), b = Math.max.apply(null, h); return a === b ? rp(a) : 'Mulai ' + rp(a); }
   function warnaKode(p) { var o = {}; p.varian.forEach(function (v) { o[v.warna] = o[v.warna] || v.kode; }); return Object.keys(o).map(function (w) { return [w, o[w]]; }); }
 
-  /* ---------- Data: cache Cloudflare dulu, lalu langsung ke Apps Script ---------- */
+  /* ---------- Data: salinan di Cloudflare atau Vercel dulu, lalu langsung ke Apps Script ---------- */
   function muat(diam) {
     var tepi = CFG.kirim ? Promise.reject() : fetch('/api/katalog', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) throw 0; return r.json(); }).then(function (r) { if (!r.ok) throw 0; return r.data; });
     return tepi.catch(function () { return API.panggil('toko.katalog', {}, { diam: diam }); }).then(function (d) { if (!CFG.kirim) U.simpan.tulis('sshub_katalog', { t: Date.now(), d: d }); return d; });
@@ -60,7 +60,7 @@
     if (!S.q && S.kat === 'Semua') h += '<section class="spanduk"><img src="gambar/hero.jpg" alt=""><div class="atas">' + (pr ? 'SEDANG BERLANGSUNG' : 'BARU DATANG') + '</div><div><h2>' + esc(pr ? pr.judul : D.toko.banner) + '</h2></div>' + (pr ? '<div><button type="button" class="tombol kecil" data-a="promo" data-id="' + esc(pr.slug) + '">Lihat promo</button></div>' : '') + '</section>';
     h += '<div class="t-alat"><label class="cari"><input type="search" id="cari" placeholder="Cari baju…" aria-label="Cari baju" value="' + esc(S.q) + '">' + ikon('cari') + '</label><button type="button" class="bulat" style="width:48px;height:48px;border-radius:24px" data-a="saring" aria-label="Filter dan urutan">' + ikon('saring') + (nSaring() ? '<span class="hitung">' + nSaring() + '</span>' : '') + '</button></div>';
     if (kat.length > 2) h += '<div class="chips kat" role="group" aria-label="Kategori">' + kat.map(function (k) { return '<button type="button" class="chip" data-a="kat" data-id="' + esc(k) + '" aria-pressed="' + (k === S.kat) + '">' + esc(k) + '</button>'; }).join('') + '</div>';
-    h += '<div id="daftar"></div>' + (D.produk.some(function (p) { return p.media.some(function (m) { return m.ai; }); }) ? '<p class="redup kecil-t" style="text-align:center">Sebagian foto dan video adalah ilustrasi yang dibuat dengan AI.</p>' : '') + kaki();
+    h += '<div id="daftar"></div>' + (D.produk.some(function (p) { return p.media.some(function (m) { return m.ai; }); }) ? '<p class="redup kecil-t" style="text-align:center">Sebagian foto dan video adalah ilustrasi yang dibuat dengan AI.</p>' : '') + kaki() + (CFG.kirim ? '' : '<p class="t-tim"><a href="/kelola">Masuk sebagai tim toko</a></p>');
     el.innerHTML = h; gambarDaftar(); gambarBawah();
     if (fokus) { var c = $('#cari'); c.focus(); c.setSelectionRange(c.value.length, c.value.length); }
   }
